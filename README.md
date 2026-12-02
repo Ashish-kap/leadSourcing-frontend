@@ -52,3 +52,8 @@ export default tseslint.config({
   },
 })
 ```
+
+## Deploy
+
+The app is deployed to Cloudflare Pages at app.cazalead.com. Build settings, the deploy
+commands and the domain setup are in [docs/cloudflare-deploy.md](docs/cloudflare-deploy.md).

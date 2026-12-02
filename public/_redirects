@@ -1,0 +1,10 @@
+# Cloudflare Pages redirects (https://developers.cloudflare.com/pages/configuration/redirects/).
+# Vite copies this file from public/ to dist/. Format: from  to  status
+#
+# Every other path is the app: with no 404.html in dist/, Cloudflare Pages
+# serves index.html for any path that isn't a file (single-page-app fallback),
+# which is what vercel.json's rewrite did.
+
+# Legal pages live on the marketing site.
+/privacy   https://cazalead.com/privacy   302
+/terms     https://cazalead.com/terms     302
