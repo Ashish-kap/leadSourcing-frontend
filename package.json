@@ -7,11 +7,15 @@
     "node": ">=18.0.0"
   },
   "scripts": {
+    "predev": "node scripts/sync-svg-colours.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/sync-svg-colours.mjs && node scripts/check-colours.mjs",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "start": "vite preview"
+    "start": "vite preview",
+    "check:colours": "node scripts/check-colours.mjs",
+    "svg:colours": "node scripts/sync-svg-colours.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.0",

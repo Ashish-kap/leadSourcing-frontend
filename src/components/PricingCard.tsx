@@ -64,7 +64,7 @@ export const PricingCard: React.FC<PricingCardProps> = ({
         <ul className="space-y-3">
           {plan.features.map((feature, featureIndex) => (
             <li key={featureIndex} className="flex items-center">
-              <CheckCircle className="h-5 w-5 text-green-500 mr-3" />
+              <CheckCircle className="h-5 w-5 text-ok mr-3" />
               <span>{feature}</span>
             </li>
           ))}

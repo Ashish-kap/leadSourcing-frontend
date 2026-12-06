@@ -32,12 +32,13 @@ import { useGetCurrentUserQuery } from "@/store/api/authApi";
 import { useCreateShareMutation } from "@/store/api/shareApi";
 import { useAuditSocket } from "@/store/hooks/useAuditSocket";
 import { useExportLeads } from "@/store/hooks/useExportLeads";
+import type { LeadSearchRow } from "@/store/api/types/audit";
 
 const STATUS_BADGE: Record<string, string> = {
-  completed: "bg-emerald-500/15 text-emerald-600",
-  active: "bg-amber-500/15 text-amber-600",
-  waiting: "bg-amber-500/15 text-amber-600",
-  failed: "bg-destructive/15 text-destructive",
+  completed: "bg-ok-soft text-ok",
+  active: "bg-accent-soft text-accent",
+  waiting: "bg-accent-soft text-accent",
+  failed: "bg-danger-soft text-danger",
   data_not_found: "bg-muted text-muted-foreground",
 };
 
@@ -79,6 +80,12 @@ export const SearchesTable: React.FC = () => {
 
   const rows = data?.data ?? [];
   const totalPages = data?.totalPages ?? 1;
+
+  // A search's leads open on this same page (Find Leads), in place of the list.
+  const openSearch = (s: LeadSearchRow) =>
+    navigate(`/find-leads?jobId=${s.jobId}`, {
+      state: { keyword: s.keyword, location: s.location },
+    });
 
   const onDelete = async (jobId: string, keyword: string) => {
     try {
@@ -125,7 +132,11 @@ export const SearchesTable: React.FC = () => {
                       ? 100
                       : s.progress;
                     return (
-                      <TableRow key={s.jobId} className="hover:bg-muted/50">
+                      <TableRow
+                        key={s.jobId}
+                        className="hover:bg-muted/50 cursor-pointer"
+                        onClick={() => openSearch(s)}
+                      >
                         <TableCell className="font-medium">{s.keyword}</TableCell>
                         <TableCell className="text-muted-foreground">
                           {s.location || "—"}
@@ -152,13 +163,13 @@ export const SearchesTable: React.FC = () => {
                         <TableCell className="text-muted-foreground whitespace-nowrap">
                           {new Date(s.createdAt).toLocaleDateString()}
                         </TableCell>
-                        <TableCell>
+                        <TableCell onClick={(e) => e.stopPropagation()}>
                           <div className="flex items-center justify-end gap-1">
                             <Button
                               size="sm"
                               variant="ghost"
                               className="h-8"
-                              onClick={() => navigate(`/leads?jobId=${s.jobId}`)}
+                              onClick={() => openSearch(s)}
                               title="View leads"
                             >
                               View <ArrowRight className="ml-1 h-3.5 w-3.5" />
@@ -197,8 +208,8 @@ export const SearchesTable: React.FC = () => {
                             <DeleteConfirmDialog
                               description={
                                 isActive
-                                  ? `Cancel and delete the search "${s.keyword}"? Unused credits are refunded; leads found so far stay in your pool.`
-                                  : `Delete the search "${s.keyword}"? The leads it found stay in your pool.`
+                                  ? `Cancel and delete the search "${s.keyword}"? Unused credits are refunded, and its leads will no longer be shown here.`
+                                  : `Delete the search "${s.keyword}"? Its leads will no longer be shown here.`
                               }
                               onConfirm={() => onDelete(s.jobId, s.keyword)}
                               isLoading={isDeleting}

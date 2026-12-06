@@ -113,7 +113,7 @@ export function SearchableSelect({
         type="button"
         variant="outline"
         size="default"
-        className="h-9 w-full justify-start px-3 pr-16 font-normal"
+        className="h-9 w-full justify-start border-input px-3 pr-16 font-normal"
         onClick={handleToggle}
         disabled={disabled}
         id={id}
@@ -133,7 +133,7 @@ export function SearchableSelect({
       {clearable && selectedOption && !disabled ? (
         <button
           type="button"
-          className="absolute top-1/2 right-8 -translate-y-1/2 rounded-sm p-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+          className="absolute top-1/2 right-8 -translate-y-1/2 rounded-sm p-0.5 text-muted-foreground transition-colors hover:bg-sunken hover:text-foreground"
           onClick={handleClear}
           aria-label={`Clear ${placeholder.toLowerCase()}`}
         >
@@ -178,8 +178,8 @@ export function SearchableSelect({
                     role="option"
                     aria-selected={isSelected}
                     className={cn(
-                      "flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm text-left transition-colors hover:bg-accent hover:text-accent-foreground",
-                      isSelected && "bg-accent/60"
+                      "flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm text-left transition-colors hover:bg-sunken hover:text-ink",
+                      isSelected && "bg-sunken/60"
                     )}
                     onClick={() => handleSelect(option.value)}
                   >

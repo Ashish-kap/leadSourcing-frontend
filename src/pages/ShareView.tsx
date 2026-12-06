@@ -41,7 +41,7 @@ const LeadCard: React.FC<{ lead: PublicLead }> = ({ lead }) => {
   return (
     <div
       className={cn(
-        "rounded-lg border border-border p-3 space-y-2",
+        "rounded-lg border border-border bg-card p-3 space-y-2",
         masked && "bg-muted/30",
       )}
     >
@@ -154,10 +154,10 @@ const ShareView: React.FC = () => {
       <header className="border-b border-border">
         <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <div className="w-10 h-10 bg-gradient-to-r from-primary to-purple-600 rounded-lg flex items-center justify-center">
-              <MapPin className="h-6 w-6 text-white" />
+            <div className="w-10 h-10 bg-brand rounded-lg flex items-center justify-center">
+              <MapPin className="h-6 w-6 text-on-brand" />
             </div>
-            <span className="text-xl font-bold gradient-text">CazaLead</span>
+            <span className="text-xl font-display font-semibold text-ink">CazaLead</span>
           </div>
           <Button asChild>
             <Link to={signupHref}>Sign up free</Link>
@@ -229,7 +229,7 @@ const ShareView: React.FC = () => {
               ))}
             </div>
 
-            <div className="hidden md:block border border-border rounded-lg overflow-hidden">
+            <div className="hidden md:block border border-border rounded-lg bg-card overflow-hidden">
               <div className="overflow-x-auto">
                 <Table>
                   <TableHeader>

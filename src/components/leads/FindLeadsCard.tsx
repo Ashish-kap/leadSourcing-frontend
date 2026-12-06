@@ -89,7 +89,7 @@ export const FindLeadsCard: React.FC = () => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Find Leads</CardTitle>
+        <CardTitle>Website Audit Leads</CardTitle>
         <CardDescription>
           Search Google Maps for local businesses to audit and pitch. Keyword +
           location — that's it.

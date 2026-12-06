@@ -69,21 +69,21 @@ export default function VerifyEmail() {
           <CardHeader className="space-y-4 px-0">
             <div className="text-center">
               <div className="mb-4 flex items-center justify-center space-x-2 sm:space-x-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-indigo-600 shadow-lg shadow-indigo-500/25 sm:h-12 sm:w-12 sm:rounded-xl">
-                  <MapPin className="h-5 w-5 text-white sm:h-7 sm:w-7" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand sm:h-12 sm:w-12 sm:rounded-xl">
+                  <MapPin className="h-5 w-5 text-on-brand sm:h-7 sm:w-7" />
                 </div>
                 <span className="gradient-text-light text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
                   CazaLead
                 </span>
               </div>
-              <Loader2 className="mx-auto h-12 w-12 animate-spin text-indigo-500" />
-              <CardTitle className="mt-4 text-xl font-bold text-slate-800 sm:text-2xl">
+              <Loader2 className="mx-auto h-12 w-12 animate-spin text-brand" />
+              <CardTitle className="mt-4 text-xl font-bold text-ink sm:text-2xl">
                 Verifying your email
               </CardTitle>
             </div>
           </CardHeader>
           <CardContent className="px-0">
-            <p className="text-center text-base leading-relaxed text-slate-500 sm:text-lg">
+            <p className="text-center text-base leading-relaxed text-ink-soft sm:text-lg">
               Please wait while we confirm your account and redirect you.
             </p>
           </CardContent>

@@ -1,0 +1,61 @@
+/*
+ * The CazaLead app's colours, fonts and shapes.
+ *
+ * Every colour in the app comes from this file: the pages, the sign-in screens,
+ * the toasts and the favicon (public/favicon.svg) all read it.
+ *
+ * To change the brand colour: edit --color-brand, then run `npm run build`.
+ * Pick a deep colour: the brand is also the colour of links and highlighted
+ * words on the page, and the dark panels use a darker shade of it, so a
+ * pale yellow or a light ochre will not do. Every build checks the contrast
+ * first (`npm run check:colours`) and says which line to change.
+ *
+ * The website (cazalead.com) has the same file with the same values in its own
+ * repo, app/theme.css. Change both, so the site and the app keep one look;
+ * `npm run check:colours` warns when the two brand colours differ.
+ *
+ * Same names and structure as the Interioflow sites. The shades at the end are
+ * worked out from the colours above them, so leave those as they are.
+ */
+@theme static {
+  /* Page and text */
+  --color-paper: #ffffff;        /* page background: white (oxblood used cream #f7f3ec) */
+  --color-surface: #ffffff;      /* cards, tables, form fields, menus */
+  --color-sunken: #f5f3f9;       /* panels, menu hover (oxblood: #efe8de) */
+  --color-line: #e7e3ef;         /* borders and dividers (oxblood: #e3dad0) */
+  --color-line-strong: #d3cce0;  /* stronger dividers (oxblood: #d2c6b8) */
+  --color-ink: #1b1724;          /* text and headings (oxblood: #1e1a1a) */
+  --color-ink-soft: #5a5468;     /* secondary text (oxblood: #5e5656) */
+  --color-ink-faint: #8b8599;    /* form field borders and icons; too light for text (oxblood: #8f8579) */
+  --color-focus: #1b1724;        /* the border and ring around a field you type in, and around a button or link
+                                    reached with the keyboard. The same as ink: a brand-coloured ring looks like an error. */
+
+  /* Brand */
+  --color-brand: #6d3fa0;        /* amethyst, on trial since 6 Dec 2026 (oxblood was #7a1f2e): buttons, links, logo */
+  --color-on-brand: #ffffff;     /* text and icons on the brand colours (oxblood: cream #fff8f0) */
+
+  /* Accent and scores */
+  --color-accent: #9e5000;       /* amber: warnings and "needs work" (oxblood: brass #8c6418) */
+  --color-danger: #c2263a;       /* crimson: errors and "poor" scores, always with an icon or words (oxblood: vermilion #c4320a) */
+  --color-ok: #047857;           /* emerald: success, "good" scores and ticks (oxblood: #2f6b4f) */
+  --color-info: #1f6f9f;         /* steel blue: a fifth colour, kept for parity with the website (oxblood: #2f4a87) */
+
+  /* Worked out from the colours above, with Interioflow's ratios. Leave as they are. */
+  --color-brand-strong: color-mix(in oklab, var(--color-brand) 82%, black);  /* hover */
+  --color-brand-deep: color-mix(in oklab, var(--color-brand) 68%, black);    /* dark panels */
+  --color-brand-soft: color-mix(in oklab, var(--color-brand) 10%, white);    /* badges, highlights */
+  --color-accent-soft: color-mix(in oklab, var(--color-accent) 10%, white);
+  --color-danger-soft: color-mix(in oklab, var(--color-danger) 10%, white);
+  --color-ok-soft: color-mix(in oklab, var(--color-ok) 10%, white);
+  --color-accent-light: color-mix(in oklab, var(--color-brand) 40%, white);  /* light amethyst for text on the dark panels (oxblood: brass 50% with white) */
+
+  /* Fonts, loaded in src/fonts.css. The "Fallback" faces keep text from jumping while they load. */
+  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+  --font-display: "Newsreader", "Newsreader Fallback", ui-serif, Georgia, serif;
+
+  /* Shapes */
+  --radius-card: 6px;
+  --shadow-card: 0 1px 2px color-mix(in oklab, var(--color-ink) 6%, transparent);
+  --shadow-pop: 8px 8px 0 var(--color-line);
+}

@@ -324,7 +324,7 @@ export const GenericFeedbackModal: React.FC<GenericFeedbackModalProps> = ({
                         className="min-h-[100px] resize-none"
                         {...field}
                       />
-                      <div className="absolute bottom-2 right-2 text-xs text-muted-foreground bg-background px-1 rounded">
+                      <div className="absolute bottom-2 right-2 text-xs text-muted-foreground bg-surface px-1 rounded">
                         {field.value?.length || 0}/1000
                       </div>
                     </div>

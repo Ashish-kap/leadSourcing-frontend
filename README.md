@@ -53,6 +53,37 @@ export default tseslint.config({
 })
 ```
 
+## Changing the brand colour
+
+Every colour in the app is set in one file, [`src/theme.css`](src/theme.css), with the same
+names and values as the website's (cazalead.com, `app/theme.css` in its repo): paper, ink,
+brand, accent and so on. Components use those names (`bg-brand`, `text-ink`, and the
+shadcn names such as `bg-primary`, which [`src/index.css`](src/index.css) points at them).
+The fonts (Geist, Newsreader for headings) and the corners are set there too.
+
+1. Change `--color-brand` in `src/theme.css`. The hover, dark and pale shades are worked
+   out from it, so leave those lines alone.
+2. Pick a deep colour. The brand is also the colour of links on the cream page, and the
+   sign-in pages' dark panel uses a darker shade of it, so a pale yellow or a light ochre
+   will not pass the contrast check.
+3. Change the website's `app/theme.css` the same way, so the site and the app match.
+   Leave `--color-focus` (the border and ring around a field you are typing in, and around
+   a button or link reached with the keyboard) neutral: a ring in the brand colour looks
+   like an error. The check warns when it is close to the brand or the error red.
+4. Run `npm run build` and deploy.
+
+Before every build, `npm run check:colours` (also run on its own) stops the build if a
+colour is typed anywhere outside `src/theme.css`, or if a theme colour fails the contrast
+rules, and says which line to change. It warns when the website's theme, if its folder
+sits next to this one, has different colours. A line can opt out with a
+`colour-check: allow (reason)` comment; Google's own colours on the "Continue with Google"
+button are allowed.
+
+The favicon (`public/favicon.svg`) keeps real colours, because the browser shows it outside
+the page, and names the theme colour of each one (`data-fill="brand"`).
+`npm run svg:colours` rewrites them from `src/theme.css`; it runs by itself before
+`npm run dev` and `npm run build`.
+
 ## Deploy
 
 The app is deployed to Cloudflare Pages at app.cazalead.com. Build settings, the deploy

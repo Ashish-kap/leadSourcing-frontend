@@ -130,30 +130,30 @@ export default function ScraperPage() {
   }, [job?.id, job?.status]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-paper py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-30 mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-500">
+          <h1 className="text-4xl font-bold text-gray-30 mb-4 bg-clip-text text-transparent bg-gradient-to-r from-brand to-brand-strong">
             Google Maps Data Extractor
           </h1>
-          <p className="text-xl text-gray-600">
+          <p className="text-xl text-ink-soft">
             Extract business listings from Google Maps instantly
           </p>
         </div>
 
         <form
           onSubmit={handleSubmit}
-          className="space-y-6 bg-white p-8 rounded-2xl shadow-lg"
+          className="space-y-6 bg-surface p-8 rounded-2xl shadow-lg"
         >
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-ink mb-2">
               Search Keyword
             </label>
             <input
               type="text"
               value={keyword}
               onChange={(e) => setKeyword(e.target.value)}
-              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-4 py-3 rounded-lg border border-line-strong focus:ring-2 focus:ring-focus focus:border-transparent"
               placeholder="e.g., Restaurants, Plumbers"
               required
             />
@@ -161,7 +161,7 @@ export default function ScraperPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-ink mb-2">
                 Country
               </label>
               <select
@@ -171,7 +171,7 @@ export default function ScraperPage() {
                   setState("");
                   setCity("");
                 }}
-                className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-4 py-3 rounded-lg border border-line-strong focus:ring-2 focus:ring-focus focus:border-transparent"
                 required
               >
                 <option value="">Select Country</option>
@@ -184,7 +184,7 @@ export default function ScraperPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-ink mb-2">
                 State
               </label>
               <select
@@ -193,7 +193,7 @@ export default function ScraperPage() {
                   setState(e.target.value);
                   setCity("");
                 }}
-                className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-4 py-3 rounded-lg border border-line-strong focus:ring-2 focus:ring-focus focus:border-transparent"
                 disabled={!country}
               >
                 <option value="">Select State</option>
@@ -206,13 +206,13 @@ export default function ScraperPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-ink mb-2">
                 City
               </label>
               <select
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-4 py-3 rounded-lg border border-line-strong focus:ring-2 focus:ring-focus focus:border-transparent"
                 disabled={!state}
               >
                 <option value="">Select City</option>
@@ -228,7 +228,7 @@ export default function ScraperPage() {
           <button
             type="submit"
             disabled={isLoading || !!job}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition-all duration-200 transform hover:scale-[1.02] disabled:opacity-50 disabled:hover:scale-100"
+            className="w-full bg-brand hover:bg-brand-strong text-on-brand font-semibold py-3 px-4 rounded-lg transition-all duration-200 transform hover:scale-[1.02] disabled:opacity-50 disabled:hover:scale-100"
           >
             {isLoading ? (
               <div className="flex items-center justify-center gap-2">
@@ -242,7 +242,7 @@ export default function ScraperPage() {
         </form>
 
         {job && (
-          <div className="mt-8 bg-white p-6 rounded-xl shadow-md">
+          <div className="mt-8 bg-surface p-6 rounded-xl shadow-md">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-semibold text-lg">
                 {job.status === "active" && job.progress.total === 0
@@ -258,7 +258,7 @@ export default function ScraperPage() {
               </h3>
             </div>
             <Progress value={job.progress.percentage} />
-            <div className="mt-4 flex justify-between text-sm text-gray-600">
+            <div className="mt-4 flex justify-between text-sm text-ink-soft">
               <span>
                 {job.progress.current} of {job.progress.total} processed
               </span>
@@ -281,7 +281,7 @@ export default function ScraperPage() {
                     document.body.removeChild(a);
                     setJob(null);
                   }}
-                  className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-green-600 hover:bg-green-700 transition-colors"
+                  className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-on-brand bg-ok hover:bg-ok/90 transition-colors"
                 >
                   Download CSV
                 </button>

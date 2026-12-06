@@ -25,24 +25,24 @@ export interface InfoAlertDialogProps {
 
 const variantStyles = {
   info: {
-    bg: "bg-blue-50 dark:bg-blue-950/20",
-    border: "border-blue-200 dark:border-blue-800",
-    text: "text-blue-800 dark:text-blue-200",
+    bg: "bg-brand-soft dark:bg-blue-950/20",
+    border: "border-brand/25 dark:border-blue-800",
+    text: "text-brand dark:text-blue-200",
   },
   warning: {
-    bg: "bg-amber-50 dark:bg-amber-950/20",
-    border: "border-amber-200 dark:border-amber-800",
-    text: "text-amber-800 dark:text-amber-200",
+    bg: "bg-accent-soft dark:bg-amber-950/20",
+    border: "border-accent/30 dark:border-amber-800",
+    text: "text-accent dark:text-amber-200",
   },
   success: {
-    bg: "bg-green-50 dark:bg-green-950/20",
-    border: "border-green-200 dark:border-green-800",
-    text: "text-green-800 dark:text-green-200",
+    bg: "bg-ok-soft dark:bg-green-950/20",
+    border: "border-ok/30 dark:border-green-800",
+    text: "text-ok dark:text-green-200",
   },
   error: {
-    bg: "bg-red-50 dark:bg-red-950/20",
-    border: "border-red-200 dark:border-red-800",
-    text: "text-red-800 dark:text-red-200",
+    bg: "bg-danger-soft dark:bg-red-950/20",
+    border: "border-danger/30 dark:border-red-800",
+    text: "text-danger dark:text-red-200",
   },
 };
 
@@ -53,7 +53,7 @@ export const InfoAlertDialog: React.FC<InfoAlertDialogProps> = ({
   sections,
   buttonText = "Got it, thanks!",
   showPulsingIndicator = false,
-  pulsingIndicatorColor = "bg-green-500",
+  pulsingIndicatorColor = "bg-ok",
 }) => {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>

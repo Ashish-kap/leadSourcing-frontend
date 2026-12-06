@@ -29,7 +29,7 @@ export const StatsCard: React.FC<StatsCardProps> = ({
     <Card
       className={cn(
         "transition-all duration-300 hover:shadow-glow border-border",
-        gradient && "bg-gradient-card"
+        gradient && "bg-card"
       )}
     >
       <CardContent className="p-6">
