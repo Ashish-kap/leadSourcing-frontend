@@ -60,8 +60,8 @@ export function MaintenanceTopBanner() {
       className={cn(
         "sticky top-0 z-50 border-b px-3 py-2 text-sm shadow-sm",
         maintenance.isActive
-          ? "border-red-200 bg-red-50 text-red-950 dark:border-red-900 dark:bg-red-950/25 dark:text-red-100"
-          : "border-amber-200 bg-amber-50 text-amber-950 dark:border-amber-900 dark:bg-amber-950/25 dark:text-amber-100"
+          ? "border-danger/30 bg-danger-soft text-ink dark:border-red-900 dark:bg-red-950/25 dark:text-red-100"
+          : "border-accent/30 bg-accent-soft text-ink dark:border-amber-900 dark:bg-amber-950/25 dark:text-amber-100"
       )}
     >
       <div className="relative mx-auto flex max-w-7xl items-center justify-center px-8">
@@ -85,10 +85,10 @@ export function MaintenanceTopBanner() {
           onClick={handleDismiss}
           aria-label="Dismiss maintenance notice"
           className={cn(
-            "cursor-pointer absolute right-0 h-6 w-6 shrink-0 hover:bg-black/5 dark:hover:bg-white/10",
+            "cursor-pointer absolute right-0 h-6 w-6 shrink-0 hover:bg-ink/5 dark:hover:bg-white/10",
             maintenance.isActive
-              ? "text-red-950 hover:text-red-950 dark:text-red-100"
-              : "text-amber-950 hover:text-amber-950 dark:text-amber-100"
+              ? "text-ink hover:text-ink dark:text-red-100"
+              : "text-ink hover:text-ink dark:text-amber-100"
           )}
         >
           <X className="h-3.5 w-3.5" />

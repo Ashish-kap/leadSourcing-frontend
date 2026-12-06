@@ -35,21 +35,24 @@ First time:
 ```bash
 npx wrangler login
 npm run build
-npx wrangler pages project create cazalead-app --production-branch main
+npx wrangler pages project create cazalead-app --production-branch cloudflare
 # the share-preview Function reads the backend address at run time:
 npx wrangler pages secret put VITE_BACKEND_HOST --project-name cazalead-app
-npx wrangler pages deploy dist --project-name cazalead-app --branch main
+npx wrangler pages deploy dist --project-name cazalead-app --branch cloudflare
 ```
 
 Every update:
 
 ```bash
 npm run build
-npx wrangler pages deploy dist --project-name cazalead-app --branch main
+npx wrangler pages deploy dist --project-name cazalead-app --branch cloudflare
 ```
 
-`--branch main` makes it the live deployment; without it wrangler uses the current git branch
-name and creates a preview. Run it from this folder so `functions/` is uploaded too.
+The project was created with `cloudflare` as its production branch, so `--branch cloudflare`
+makes it the live deployment; any other branch name creates a preview. (To use `main` instead,
+change it under the project's Settings → Builds → Branch control, then deploy with
+`--branch main`.) The output folder is `dist` (Vite), not `out`. Run the commands from this
+folder so `functions/` is uploaded too.
 
 ## Domain
 

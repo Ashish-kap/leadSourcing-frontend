@@ -194,7 +194,7 @@ export const Extraction: React.FC = () => {
     <>
       {content}
       {isFreePlan && (
-        <span className="mt-2 block text-yellow-600">
+        <span className="mt-2 block text-accent">
           {ADVANCED_FILTERS_DISABLED_MESSAGE}
         </span>
       )}
@@ -557,7 +557,7 @@ export const Extraction: React.FC = () => {
               <div className="flex items-center space-x-2 text-sm text-muted-foreground">
                 <span>Dashboard</span>
                 <span>/</span>
-                <span className="text-foreground">Google Map Scraper</span>
+                <span className="text-foreground">Google Maps Scraper</span>
               </div>
               <Card>
                 <CardHeader>
@@ -863,7 +863,7 @@ export const Extraction: React.FC = () => {
                                 This may increase scraping time but provides
                                 additional contact information.
                                 {formData.onlyWithoutWebsite && (
-                                  <span className="mt-2 block text-yellow-600">
+                                  <span className="mt-2 block text-accent">
                                     Disabled when "Only Without Website" is
                                     enabled
                                   </span>
@@ -904,12 +904,12 @@ export const Extraction: React.FC = () => {
                                 extracted email addresses. This may increase
                                 processing time but ensures higher data quality.
                                 {!formData.isExtractEmail && (
-                                  <span className="mt-2 block text-yellow-600">
+                                  <span className="mt-2 block text-accent">
                                     Requires "Scrape Email" to be enabled
                                   </span>
                                 )}
                                 {formData.onlyWithoutWebsite && (
-                                  <span className="mt-2 block text-yellow-600">
+                                  <span className="mt-2 block text-accent">
                                     Disabled when "Only Without Website" is
                                     enabled
                                   </span>
@@ -1048,12 +1048,12 @@ export const Extraction: React.FC = () => {
                           <div
                             className={`px-2 py-1 rounded text-sm font-medium ${
                               scrapeStatus === "scraping"
-                                ? "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200"
+                                ? "bg-brand-soft text-brand dark:bg-blue-900 dark:text-blue-200"
                                 : scrapeStatus === "completed"
-                                  ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200"
+                                  ? "bg-ok-soft text-ok dark:bg-green-900 dark:text-green-200"
                                   : scrapeStatus === "failed"
-                                    ? "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200"
-                                    : "bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200"
+                                    ? "bg-danger-soft text-danger dark:bg-red-900 dark:text-red-200"
+                                    : "bg-sunken text-ink dark:bg-gray-800 dark:text-gray-200"
                             }`}
                           >
                             {scrapeStatus === "scraping" &&
@@ -1102,7 +1102,7 @@ export const Extraction: React.FC = () => {
         onOpenChange={setShowExtractionGuideDialog}
         title="📍 How Location Selection Works"
         showPulsingIndicator={true}
-        pulsingIndicatorColor="bg-blue-500"
+        pulsingIndicatorColor="bg-brand"
         buttonText="Got it, let's start!"
         sections={[
           {

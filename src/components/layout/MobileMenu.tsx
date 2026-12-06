@@ -14,7 +14,6 @@ import {
   MapPin,
   Users,
   Search,
-  Target,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -24,9 +23,8 @@ import { AffiliateCard } from "@/components/affiliate/AffiliateCard";
 
 const menuItems = [
   { icon: LayoutDashboard, label: "Dashboard", href: "/" },
-  { icon: Search, label: "Find Leads", href: "/find-leads" },
-  { icon: Target, label: "Leads", href: "/leads" },
-  { icon: Plus, label: "Google Map Scraper", href: "/extraction" },
+  { icon: Plus, label: "Google Maps Scraper", href: "/extraction" },
+  { icon: Search, label: "Website Audit Leads", href: "/find-leads" },
   // { icon: Clock, label: "Extraction History", href: "/history" },
   // { icon: Bookmark, label: "Saved Searches", href: "/saved" },
   { icon: CreditCard, label: "Subscription", href: "/subscription" },
@@ -79,8 +77,8 @@ export const MobileMenu: React.FC = () => {
                 {/* <div className="w-8 h-8 bg-gradient-primary rounded-lg flex items-center justify-center">
                   <Map className="w-5 h-5 text-primary-foreground" />
                 </div> */}
-                <div className="w-8 cursor-pointer h-8 bg-gradient-to-r from-primary to-purple-600 rounded-lg flex items-center justify-center">
-                  <MapPin className="h-5 w-5 text-white" />
+                <div className="w-8 cursor-pointer h-8 bg-brand rounded-lg flex items-center justify-center">
+                  <MapPin className="h-5 w-5 text-on-brand" />
                 </div>
                 <div>
                   <h1 className="text-lg font-bold text-foreground">
@@ -117,7 +115,7 @@ export const MobileMenu: React.FC = () => {
                     className={({ isActive }) =>
                       cn(
                         "flex items-center space-x-3 px-3 py-2.5 rounded-lg transition-all duration-200 group",
-                        "hover:bg-accent hover:text-accent-foreground",
+                        "hover:bg-sunken hover:text-ink",
                         isActive &&
                           "bg-primary text-primary-foreground shadow-glow",
                       )
@@ -135,7 +133,7 @@ export const MobileMenu: React.FC = () => {
               <AffiliateCard />
               <Button
                 variant="ghost"
-                className="w-full justify-start text-destructive bg-destructive/10 hover:bg-accent hover:text-accent-foreground"
+                className="w-full justify-start text-destructive bg-danger-soft hover:bg-sunken hover:text-ink"
                 onClick={handleLogout}
                 disabled={isLoggingOut}
               >

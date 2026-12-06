@@ -88,7 +88,7 @@ export const Dashboard: React.FC = () => {
               <StatsCard key={index} {...stat} />
             ))}
 
-            <Card className="bg-gradient-card sm:block">
+            <Card className="bg-card sm:block">
               <CardHeader>
                 <CardTitle>Extraction Stats</CardTitle>
               </CardHeader>
@@ -117,7 +117,7 @@ export const Dashboard: React.FC = () => {
                 </div>
               </CardContent>
             </Card>
-            <Card className="bg-gradient-card sm:block">
+            <Card className="bg-card sm:block">
               <CardHeader>
                 <CardTitle>Account Overview</CardTitle>
               </CardHeader>
@@ -172,7 +172,7 @@ export const Dashboard: React.FC = () => {
         onOpenChange={setShowLiveDataDialog}
         title="🚀 Live Data Extraction Started"
         showPulsingIndicator={true}
-        pulsingIndicatorColor="bg-green-500"
+        pulsingIndicatorColor="bg-ok"
         sections={[
           {
             variant: "info",

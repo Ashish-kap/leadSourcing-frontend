@@ -472,7 +472,7 @@ export const ExtractionsTable: React.FC = () => {
       //           <div className="text-xs text-muted-foreground">remaining</div>
       //         )}
       //         {/* {status === "completed" && (
-      //           <div className="text-xs text-green-600">Done</div>
+      //           <div className="text-xs text-ok">Done</div>
       //         )} */}
       //       </div>
       //     );
@@ -604,11 +604,11 @@ export const ExtractionsTable: React.FC = () => {
   });
 
   const connectionStatus = isConnected ? (
-    <div className="text-green-600 text-xs mb-2">
+    <div className="text-ok text-xs mb-2">
       🟢 Real-time updates connected
     </div>
   ) : (
-    <div className="text-red-600 text-xs mb-2">
+    <div className="text-danger text-xs mb-2">
       🔴 Real-time updates disconnected
     </div>
   );
@@ -679,8 +679,7 @@ export const ExtractionsTable: React.FC = () => {
                 className="whitespace-nowrap cursor-pointer bg-primary/90 text-primary-foreground shadow-glow"
               >
                 <Gauge className="mr-2 h-4 w-4" />
-                <span className="hidden sm:inline">Find &amp; Audit Leads</span>
-                <span className="sm:hidden">Find Leads</span>
+                Website Audit Leads
               </Button>
             </div>
           </div>

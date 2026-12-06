@@ -8,7 +8,7 @@ interface ScoreBadgeProps {
   className?: string;
 }
 
-/** Circular audit score badge, colored by severity (low score = red prospect). */
+/** Circular audit score badge, colored by severity (low score = solid amethyst prospect). */
 export const ScoreBadge: React.FC<ScoreBadgeProps> = ({
   score,
   size = "md",

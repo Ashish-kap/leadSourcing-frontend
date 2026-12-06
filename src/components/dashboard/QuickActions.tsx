@@ -25,7 +25,7 @@ export const QuickActions: React.FC = () => {
 
         {/* <Button
           variant="outline"
-          className="w-full justify-start hover:bg-accent"
+          className="w-full justify-start hover:bg-sunken"
         >
           <Upload className="mr-3 h-5 w-5" />
           Upload CSV for Bulk Search
@@ -33,7 +33,7 @@ export const QuickActions: React.FC = () => {
 
         <Button
           variant="outline"
-          className="w-full justify-start hover:bg-accent"
+          className="w-full justify-start hover:bg-sunken"
         >
           <FileText className="mr-3 h-5 w-5" />
           View Saved Templates

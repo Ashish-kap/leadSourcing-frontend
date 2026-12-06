@@ -40,18 +40,18 @@ const Navigation = () => {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2">
-            {/* <div className="w-8 h-8 bg-gradient-to-r from-primary to-purple-600 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-sm">M</span>
+            {/* <div className="w-8 h-8 bg-brand rounded-lg flex items-center justify-center">
+              <span className="text-on-brand font-bold text-sm">M</span>
             </div> */}
             <div
               onClick={() => navigate("/")}
-              className="w-10 cursor-pointer h-10 bg-gradient-to-r from-primary to-purple-600 rounded-lg flex items-center justify-center"
+              className="w-10 cursor-pointer h-10 bg-brand rounded-lg flex items-center justify-center"
             >
-              <MapPin className="h-6 w-6 text-white" />
+              <MapPin className="h-6 w-6 text-on-brand" />
             </div>
             <span
               onClick={() => navigate("/")}
-              className="text-xl font-bold gradient-text cursor-pointer"
+              className="text-xl font-display font-semibold text-ink cursor-pointer"
             >
               CazaLead
             </span>

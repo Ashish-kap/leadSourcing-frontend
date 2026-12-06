@@ -25,17 +25,17 @@ export const ISSUE_LABELS: Record<string, string> = {
 
 export const issueLabel = (code: string) => ISSUE_LABELS[code] || code;
 
-// Lower score = more problems = stronger prospect → redder.
+// Lower score = more problems = stronger prospect → deeper amethyst.
 export const scoreColorClass = (score: number | null | undefined): string => {
   if (score == null) return "border-muted-foreground/40 text-muted-foreground";
-  if (score < 50) return "border-destructive text-destructive";
-  if (score < 80) return "border-amber-500 text-amber-600";
-  return "border-emerald-500 text-emerald-600";
+  if (score < 50) return "border-brand bg-brand text-on-brand";
+  if (score < 80) return "border-brand/40 bg-brand-soft text-brand";
+  return "border-border bg-muted/50 text-muted-foreground";
 };
 
 export const severityClass: Record<Severity, string> = {
-  high: "bg-destructive/10 text-destructive border border-destructive/30",
-  medium: "bg-amber-500/10 text-amber-600 border border-amber-500/30",
+  high: "bg-brand-soft text-brand border border-brand/30",
+  medium: "bg-surface text-brand border border-brand/25",
   low: "bg-muted text-muted-foreground border border-border",
 };
 

@@ -80,7 +80,7 @@ export const Header: React.FC = () => {
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             placeholder="Search extractions..."
-            className="pl-10 w-48 xl:w-64 bg-muted border-0 focus:ring-2 focus:ring-primary"
+            className="pl-10 w-48 xl:w-64 bg-muted border-0 focus:ring-2 focus:ring-focus"
           />
         </div> */}
 
@@ -93,7 +93,7 @@ export const Header: React.FC = () => {
         {/* <Button
           variant="ghost"
           size="sm"
-          className="relative hover:bg-accent h-8 w-8 p-0"
+          className="relative hover:bg-sunken h-8 w-8 p-0"
         >
           <Bell className="h-5 w-5" />
           <Badge className="absolute -top-1 -right-1 h-4 w-4 p-0 text-xs bg-primary text-primary-foreground flex items-center justify-center">
@@ -192,11 +192,11 @@ export const Header: React.FC = () => {
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem
-              className="text-red-600 cursor-pointer"
+              className="text-danger cursor-pointer"
               onClick={handleLogout}
               disabled={isLoggingOut}
             >
-              <LogOut className="mr-2 h-4 w-4 text-red-600" />
+              <LogOut className="mr-2 h-4 w-4 text-danger" />
               {isLoggingOut ? "Logging out..." : "Log out"}
             </DropdownMenuItem>
           </DropdownMenuContent>

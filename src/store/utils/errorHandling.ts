@@ -67,8 +67,8 @@ export const handleApiError = (
         className: "toast-action-left",
         duration: 10000, // Show for 10 seconds
         actionButtonStyle: {
-          backgroundColor: "#3b82f6", // Professional blue
-          color: "white",
+          backgroundColor: "var(--color-brand)", // the theme's brand (src/theme.css)
+          color: "var(--color-on-brand)",
           border: "none",
           borderRadius: "6px",
           padding: "8px 16px",
@@ -76,7 +76,7 @@ export const handleApiError = (
           fontWeight: "600",
           cursor: "pointer",
           transition: "all 0.2s ease",
-          boxShadow: "0 1px 3px rgba(0, 0, 0, 0.1)",
+          boxShadow: "var(--shadow-card)",
         },
       });
       return { displayed: true, message: errorData?.message };

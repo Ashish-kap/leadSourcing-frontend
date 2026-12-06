@@ -119,9 +119,9 @@ const Login = () => {
                 <div className="flex items-center justify-center space-x-2 sm:space-x-3 mb-2 sm:mb-2">
                   <div
                     onClick={() => navigate("/")}
-                    className="w-10 h-10 sm:w-12 sm:h-12 cursor-pointer bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-lg sm:rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/25 transition-transform hover:scale-105"
+                    className="w-10 h-10 sm:w-12 sm:h-12 cursor-pointer bg-brand rounded-lg sm:rounded-xl flex items-center justify-center transition-transform hover:scale-105"
                   >
-                    <MapPin className="h-5 w-5 sm:h-7 sm:w-7 text-white" />
+                    <MapPin className="h-5 w-5 sm:h-7 sm:w-7 text-on-brand" />
                   </div>
                   <span
                     onClick={() => navigate("/")}
@@ -130,10 +130,10 @@ const Login = () => {
                     CazaLead
                   </span>
                 </div>
-                {/* <h1 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3 text-slate-800">
+                {/* <h1 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3 text-ink">
                   Welcome Back
                 </h1> */}
-                <p className="text-slate-500 text-base sm:text-lg leading-relaxed px-2">
+                <p className="text-ink-soft text-base sm:text-lg leading-relaxed px-2">
                   Sign in securely with email or Google.
                 </p>
               </div>
@@ -159,7 +159,7 @@ const Login = () => {
                     <Label htmlFor="password">Password</Label>
                     <Link
                       to="/forgot-password"
-                      className="text-sm text-indigo-500 hover:text-indigo-600 font-medium transition-colors shrink-0"
+                      className="text-sm text-brand hover:text-brand-strong font-medium transition-colors shrink-0"
                     >
                       Forgot password?
                     </Link>
@@ -194,16 +194,16 @@ const Login = () => {
 
               <div className="relative">
                 <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-slate-200" />
+                  <div className="w-full border-t border-line" />
                 </div>
                 <div className="relative flex justify-center text-xs uppercase">
-                  <span className="login-card-light px-2 text-slate-500">Or continue with</span>
+                  <span className="login-card-light px-2 text-ink-soft">Or continue with</span>
                 </div>
               </div>
 
               <Button
                 size="lg"
-                className="google-btn-light cursor-pointer w-full h-12 sm:h-14 rounded-xl text-slate-700 font-semibold text-sm sm:text-base hover:text-slate-900"
+                className="google-btn-light cursor-pointer w-full h-12 sm:h-14 rounded-xl text-ink font-semibold text-sm sm:text-base hover:text-ink"
                 onClick={handleGoogleLogin}
                 disabled={isGoogleLoggingIn}
               >
@@ -236,7 +236,7 @@ const Login = () => {
                 </div>
               </Button>
 
-              <p className="text-center text-sm text-slate-500">
+              <p className="text-center text-sm text-ink-soft">
                 Do not have an account?{" "}
                 <Link
                   // Keep ?ref= (and any UTM params) when switching to signup.
@@ -245,7 +245,7 @@ const Login = () => {
                       ? `/signup?${searchParams.toString()}`
                       : "/signup"
                   }
-                  className="text-indigo-500 hover:text-indigo-600 font-medium transition-colors"
+                  className="text-brand hover:text-brand-strong font-medium transition-colors"
                 >
                   Sign up here
                 </Link>
@@ -255,27 +255,27 @@ const Login = () => {
               {/* <div className="text-center space-y-2 sm:space-y-2"> */}
                 {/* <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
                   <div className="trust-badge-light flex items-center gap-1.5 sm:gap-2">
-                    <Shield className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-500" />
-                    <span className="text-xs sm:text-sm font-medium text-emerald-600">Secure</span>
+                    <Shield className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand" />
+                    <span className="text-xs sm:text-sm font-medium text-brand">Secure</span>
                   </div>
                   <div className="trust-badge-light flex items-center gap-1.5 sm:gap-2">
-                    <Zap className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-500" />
-                    <span className="text-xs sm:text-sm font-medium text-amber-600">Instant</span>
+                    <Zap className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand" />
+                    <span className="text-xs sm:text-sm font-medium text-brand">Instant</span>
                   </div>
                   <div className="trust-badge-light flex items-center gap-1.5 sm:gap-2">
-                    <Lock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-500" />
-                    <span className="text-xs sm:text-sm font-medium text-indigo-600">Private</span>
+                    <Lock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand" />
+                    <span className="text-xs sm:text-sm font-medium text-brand">Private</span>
                   </div>
                 </div> */}
 
                 <div className="space-y-1">
-                  <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-sm mx-auto px-2">
+                  <p className="text-xs sm:text-sm text-ink-soft leading-relaxed max-w-sm mx-auto px-2">
                     By continuing, you agree to our{" "}
-                    <a href="/terms"  target="_blank" className="text-indigo-500 hover:text-indigo-600 transition-colors">
+                    <a href="/terms"  target="_blank" className="text-brand hover:text-brand-strong transition-colors">
                       Terms
                     </a>{" "}
                     and{" "}
-                    <a href="/privacy"  target="_blank" className="text-indigo-500 hover:text-indigo-600 transition-colors">
+                    <a href="/privacy"  target="_blank" className="text-brand hover:text-brand-strong transition-colors">
                       Privacy Policy
                     </a>
                   </p>
@@ -286,18 +286,18 @@ const Login = () => {
 
           {/* Mobile Stats */}
           <div className="lg:hidden text-center space-y-4 py-4">
-            <p className="text-sm text-slate-500">
-              Trusted by <span className="font-semibold text-indigo-600">500+</span> businesses worldwide
+            <p className="text-sm text-ink-soft">
+              Trusted by <span className="font-semibold text-brand">500+</span> businesses worldwide
             </p>
-            <div className="flex items-center justify-center gap-6 text-slate-600">
+            <div className="flex items-center justify-center gap-6 text-ink-soft">
               {/* <div className="text-center">
-                <div className="text-lg font-bold text-indigo-600">10M+</div>
-                <div className="text-xs text-slate-400">Data Points</div>
+                <div className="text-lg font-bold text-brand">10M+</div>
+                <div className="text-xs text-ink-soft">Data Points</div>
               </div> */}
-              <div className="h-8 w-px bg-indigo-100" />
+              <div className="h-8 w-px bg-brand-soft" />
               <div className="text-center">
-                <div className="text-lg font-bold text-indigo-600">99.9%</div>
-                <div className="text-xs text-slate-400">Accuracy</div>
+                <div className="text-lg font-bold text-brand">99.9%</div>
+                <div className="text-xs text-ink-soft">Accuracy</div>
               </div>
             </div>
           </div>
@@ -313,30 +313,30 @@ const Login = () => {
         <div className="brand-geo brand-line-2" />
         
         <div className="max-w-sm xl:max-w-md text-center relative z-10">
-          <div className="w-24 h-24 xl:w-32 xl:h-32 bg-white/10 rounded-2xl flex items-center justify-center mx-auto mb-6 xl:mb-8 backdrop-blur-sm border border-white/20 shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500">
-            <MapPin className="h-12 w-12 xl:h-16 xl:w-16 text-white" />
+          <div className="w-24 h-24 xl:w-32 xl:h-32 bg-on-brand/10 rounded-2xl flex items-center justify-center mx-auto mb-6 xl:mb-8 backdrop-blur-sm border border-on-brand/20 shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500">
+            <MapPin className="h-12 w-12 xl:h-16 xl:w-16 text-on-brand" />
           </div>
-          <h2 className="text-2xl xl:text-3xl text-white font-bold mb-3 xl:mb-4">
+          <h2 className="text-2xl xl:text-3xl text-on-brand font-bold mb-3 xl:mb-4">
             Extract Business Data Like Never Before
           </h2>
-          <p className="text-lg xl:text-xl text-white/85 mb-8 xl:mb-10">
+          <p className="text-lg xl:text-xl text-on-brand/85 mb-8 xl:mb-10">
             Join thousands of businesses using CazaLead to supercharge their
             lead generation and market research.
           </p>
           <div className="flex items-center justify-center space-x-6 xl:space-x-10">
             <div className="text-center group">
-              <div className="text-2xl xl:text-3xl font-bold text-white group-hover:scale-110 transition-transform">500+</div>
-              <div className="text-xs xl:text-sm text-white/70 mt-1">Businesses</div>
+              <div className="text-2xl xl:text-3xl font-bold text-on-brand group-hover:scale-110 transition-transform">500+</div>
+              <div className="text-xs xl:text-sm text-on-brand/70 mt-1">Businesses</div>
             </div>
-            <div className="h-10 xl:h-12 w-px bg-white/20" />
+            <div className="h-10 xl:h-12 w-px bg-on-brand/20" />
             {/* <div className="text-center group">
-              <div className="text-2xl xl:text-3xl font-bold text-white group-hover:scale-110 transition-transform">10M+</div>
-              <div className="text-xs xl:text-sm text-white/70 mt-1">Data Points</div>
+              <div className="text-2xl xl:text-3xl font-bold text-on-brand group-hover:scale-110 transition-transform">10M+</div>
+              <div className="text-xs xl:text-sm text-on-brand/70 mt-1">Data Points</div>
             </div> */}
-            {/* <div className="h-10 xl:h-12 w-px bg-white/20" /> */}
+            {/* <div className="h-10 xl:h-12 w-px bg-on-brand/20" /> */}
             <div className="text-center group">
-              <div className="text-2xl xl:text-3xl font-bold text-white group-hover:scale-110 transition-transform">99.9%</div>
-              <div className="text-xs xl:text-sm text-white/70 mt-1">Accuracy</div>
+              <div className="text-2xl xl:text-3xl font-bold text-on-brand group-hover:scale-110 transition-transform">99.9%</div>
+              <div className="text-xs xl:text-sm text-on-brand/70 mt-1">Accuracy</div>
             </div>
           </div>
         </div>

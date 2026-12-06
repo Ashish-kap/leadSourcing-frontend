@@ -464,8 +464,8 @@ const Affiliate = () => {
           {/* Card 4: Total Earnings */}
           <div className="stat-card p-4 sm:p-6 md:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-3 mb-2">
-              <div className="p-2 rounded-lg bg-blue-500/10">
-                <TrendingUp className="w-5 h-5 text-blue-500" />
+              <div className="p-2 rounded-lg bg-brand/10">
+                <TrendingUp className="w-5 h-5 text-brand" />
               </div>
               <span className="text-sm text-muted-foreground">Total Earnings</span>
             </div>

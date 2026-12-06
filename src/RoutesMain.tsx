@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 // import LandingPage from "./pages/LandingPage";
 import Signup from "./pages/Signup";
 import ForgotPassword from "./pages/ForgotPassword";
@@ -13,7 +13,6 @@ const DashboardWithProfileModal = withProfileModalOnHome(Dashboard);
 import { ProtectedRoute } from "./store/components/ProtectedRoute";
 import Extraction from "./pages/Extraction";
 import FindLeads from "./pages/FindLeads";
-import Leads from "./pages/Leads";
 import NotFound from "./pages/NotFound";
 import ShareView from "./pages/ShareView";
 import Subscription from "./pages/subscription";
@@ -23,6 +22,13 @@ import Affiliate from "./pages/Affiliate";
 // import TermsOfService from "./pages/TermsOfService";
 
 
+
+// The Leads page was merged into Find Leads (a search's leads open there), so
+// old /leads links keep working, with their ?jobId= carried over.
+const LeadsRedirect = () => {
+  const { search } = useLocation();
+  return <Navigate to={`/find-leads${search}`} replace />;
+};
 
 const RoutesMain = () => (
   <Routes>
@@ -38,7 +44,7 @@ const RoutesMain = () => (
       <Route path="/" element={<DashboardWithProfileModal />} />
       <Route path="/extraction" element={<Extraction />} />
       <Route path="/find-leads" element={<FindLeads />} />
-      <Route path="/leads" element={<Leads />} />
+      <Route path="/leads" element={<LeadsRedirect />} />
       <Route path="/subscription" element={<Subscription />} />
       <Route path="/affiliate" element={<Affiliate />} />
       <Route path="/account" element={<Account />} />

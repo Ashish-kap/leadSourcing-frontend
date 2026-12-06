@@ -138,10 +138,10 @@ const Account = () => {
 
             {/* Cancellation Notice */}
             {isScheduledForCancellation && (
-              <div className="mb-6 p-4 bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800 rounded-lg">
+              <div className="mb-6 p-4 bg-accent-soft dark:bg-orange-900/20 border border-accent/30 dark:border-orange-800 rounded-lg">
                 <div className="flex items-center space-x-2">
-                  <div className="w-2 h-2 rounded-full bg-orange-500"></div>
-                  <p className="text-sm text-orange-800 dark:text-orange-200">
+                  <div className="w-2 h-2 rounded-full bg-accent"></div>
+                  <p className="text-sm text-accent dark:text-orange-200">
                     <strong>Subscription Cancelled:</strong> Your subscription will end on{" "}
                     {formatDate(user?.user?.subscription?.nextBillingDate ?? null)}. 
                     You'll retain access until then.
